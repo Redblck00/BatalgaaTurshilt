@@ -1,0 +1,2 @@
+# BatalgaaTurshilt
+laborator14
