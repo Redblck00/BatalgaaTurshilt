@@ -1,4 +1,4 @@
-name: CI Процесс
+name: CI Batalgaa
 
 on:
   pull_request:
