@@ -1,35 +1,32 @@
 name: CI Процесс
 
 on:
-  pull_request:
-    branches: [ main, develop ]
   push:
-    branches: [ develop ]
+    branches:
+      - develop
+      - release/*
+  pull_request:
+    branches:
+      - develop
+      - release/*
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: JDK 17 Тохируулах
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
           java-version: '17'
+          distribution: 'temurin'
 
-      - name: Cache Maven packages
-        uses: actions/cache@v4
-        with:
-          path: ~/.m2
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
+      - name: Checkstyle checking
+        run: cd lab14 && mvn checkstyle:check
 
-      - name: Run Checkstyle
-        run: mvn checkstyle:check
+      - name: Test + Coverage + Check
+        run: cd lab14 && mvn test
 
-      - name: Run Tests with JaCoCo (100% branch coverage)
-        run: mvn test
+      - name: JaCoCo report creating
+        run: cd lab14 && mvn jacoco:report
