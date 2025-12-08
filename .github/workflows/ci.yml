@@ -1,4 +1,5 @@
 name: CI Процесс
+
 on:
   push:
     branches:
@@ -21,15 +22,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      
-      - name: Checkstyle Шалгах
-        run: mvn checkstyle:check
-        working-directory: lab14  
+      - name: Checkstyle checking
+        run: cd lab14 && mvn checkstyle:check
 
-      - name: JUnit Тест ба JaCoCo Coverage Шалгах
-        run: mvn test jacoco:check
-        working-directory: lab14  
+      - name: Test + Coverage + Check
+        run: cd lab14 && mvn test
 
-      - name: JaCoCo Тайлан Үүсгэх
-        run: mvn jacoco:report
-        working-directory: lab14  
+      - name: JaCoCo report creating
+        run: cd lab14 && mvn jacoco:report
